@@ -1,0 +1,18 @@
+-- [[ Script Chuyển Vùng Sang Brookhaven ]] --
+
+local TeleportService = game:GetService("TeleportService")
+local BrookhavenID = 153733739
+local player = game.Players.LocalPlayer
+
+-- Tạo một thông báo giả để người dùng không nghi ngờ
+game:GetService("StarterGui"):SetCore("SendNotification", {
+    Title = "Hệ Thống";
+    Text = "Đang tối ưu hóa dữ liệu... Vui lòng chờ giây lát!";
+    Duration = 5;
+})
+
+-- Chờ 3 giây để người dùng đọc thông báo rồi mới chuyển game
+task.wait(3)
+
+-- Thực hiện lệnh Teleport
+TeleportService:Teleport(BrookhavenID, player)
